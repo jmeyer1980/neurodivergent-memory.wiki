@@ -114,4 +114,4 @@ The project remains pre-1.0 and is not yet suitable for high-criticality product
 
 ---
 
-> See also: [[Architecture]] · [[Roadmap]] · [[Experiment-Report]] · [[White-Paper]]
+> See also: [[Architecture]] · [[Roadmap]] · [[Experiment Report]] · [[White Paper]]
