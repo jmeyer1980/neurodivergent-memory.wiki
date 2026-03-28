@@ -163,4 +163,4 @@ This makes the system natural for neurodivergent users and well-suited for multi
 
 ---
 
-> See also: [[Getting-Started]] · [[Release-Notes]] · [[Roadmap]] · [[White-Paper]]
+> See also: [[Getting Started]] · [[Release Notes]] · [[Roadmap]] · [[White Paper]]
