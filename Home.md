@@ -11,11 +11,11 @@ A TypeScript-based MCP server implementing a memory system inspired by neurodive
 | Page | Description |
 |---|---|
 | [[Architecture]] | District model, tag schema, archetypes, tools, retrieval, and graph operations |
-| [[Getting-Started]] | Installation, Claude Desktop config, Docker, and MCP Inspector |
-| [[Release-Notes]] | Full changelog from v0.1.1 through v0.1.3 |
+| [[Getting Started]] | Installation, Claude Desktop config, Docker, and MCP Inspector |
+| [[Release Notes]] | Full changelog from v0.1.1 through v0.1.3 |
 | [[Roadmap]] | Milestones from 0.2.x through 1.0.0 |
-| [[Experiment-Report]] | Smoke test results, performance metrics, and validation |
-| [[White-Paper]] | Full research preview white paper (v0.1.3) |
+| [[Experiment Report]] | Smoke test results, performance metrics, and validation |
+| [[White Paper]] | Full research preview white paper (v0.1.3) |
 
 ## Model Flow
 
@@ -87,7 +87,7 @@ docker run --rm -i twgbellok/neurodivergent-memory:latest
 docker pull ghcr.io/jmeyer1980/neurodivergent-memory:0.1.3
 ```
 
-For full setup instructions including Claude Desktop configuration, see [[Getting-Started]].
+For full setup instructions including Claude Desktop configuration, see [[Getting Started]].
 
 ## Readiness Position
 
