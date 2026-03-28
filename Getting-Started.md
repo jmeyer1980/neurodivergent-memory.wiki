@@ -154,4 +154,4 @@ All operations should complete in under 100ms.
 
 ---
 
-> See also: [[Architecture]] · [[Release-Notes]] · [[Experiment-Report]]
+> See also: [[Architecture]] · [[Release Notes]] · [[Experiment Report]]
