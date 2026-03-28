@@ -2,7 +2,7 @@
 
 > Back to [[Home]]
 
-Release history for the Neurodivergent Memory MCP Server.
+Release history for the Neurodivergent Memory MCP Server. All 0.x releases are research previews.
 
 ---
 
@@ -10,43 +10,33 @@ Release history for the Neurodivergent Memory MCP Server.
 
 > **First fully successful multi-channel release in this project lifecycle.**
 
-### Delivery Channels
+### What Changed
 
-Release 0.1.3 completed publication across all four target channels:
+Improves package visibility in GitHub by publishing container images to GitHub Container Registry (GHCR) in addition to Docker Hub.
+
+### Fixed
+
+- Release workflow now publishes container images to `ghcr.io/jmeyer1980/neurodivergent-memory`
+- Added `packages: write` workflow permissions required for GHCR publishing
+- GitHub Packages listing now available through GHCR package pages linked to this repository
+
+### Delivery Channels
 
 | Channel | Package / Image |
 |---|---|
-| npm | `@jmeyer1980/neurodivergent-memory@0.1.3` |
+| npm | `neurodivergent-memory@0.1.3` |
 | GitHub Release Assets | Tagged release with checksum artifacts |
-| Docker Hub | `jmeyer1980/neurodivergent-memory:0.1.3` |
+| Docker Hub | `twgbellok/neurodivergent-memory:0.1.3` |
 | GitHub Container Registry (GHCR) | `ghcr.io/jmeyer1980/neurodivergent-memory:0.1.3` |
 
 ### Supply-Chain and Integrity Controls
 
-This release established the following supply-chain controls:
+- Provenance-aware npm publishing with OIDC attestation
+- Package and container attestations
+- Checksum generation on release artifacts
+- Multi-architecture container builds (`linux/amd64`, `linux/arm64`)
 
-- **Provenance-aware npm publishing** — package published with attestation metadata.
-- **Package and container attestations** — both npm and container images include provenance attestations.
-- **Checksum generation** — release artifacts include checksums for integrity verification.
-- **Multi-architecture container builds** — images built for `linux/amd64` and `linux/arm64`.
-
-### Operational Lessons Incorporated
-
-The release process surfaced and resolved the following issues:
-
-#### npm Immutability on Reruns
-npm does not allow republishing an existing version. The workflow now detects an already-published version and skips publish without failing the run.
-
-#### 2FA / EOTP Behavior in Automation
-npm's enhanced OTP (EOTP) requirements surfaced in automation context. Resolved by configuring automation-mode token handling appropriately.
-
-#### Main / Release Branch Synchronization
-Release-branch commits were not always reflected back to `main`. The workflow now includes an automatic release-branch sync step on version tags.
-
-#### GHCR Package Visibility
-GHCR images were published but not publicly visible due to missing `packages: write` permission in the workflow. Resolved by adding the required permission and ensuring GHCR is included in the publication matrix.
-
-### Workflow Hardening Summary
+### Workflow Hardening Incorporated (cumulative through 0.1.x)
 
 | Fix | Effect |
 |---|---|
@@ -56,7 +46,56 @@ GHCR images were published but not publicly visible due to missing `packages: wr
 
 ---
 
-## Agentic Value — v0.1.3 State
+## v0.1.2 — 2026-03-28
+
+> **Release pipeline reliability and publish resiliency.**
+
+### Fixed
+
+- Release workflow now syncs `release` branch with `main` on version tag pushes
+- Release workflow now skips npm publish when the version already exists on npm (rerun-safe)
+- Continued hardening for GitHub Actions JavaScript runtime migration to Node 24
+
+---
+
+## v0.1.1 — 2026-03-28
+
+> **Initial feature-complete research preview release.**
+
+### Added
+
+- **Core MCP Server** — Knowledge graph storage and retrieval via Model Context Protocol stdio transport
+- **5-District Architecture** — Semantic organization across `logical_analysis`, `emotional_processing`, `practical_execution`, `vigilant_monitoring`, and `creative_synthesis`
+- **BM25 Full-Text Search** — Relevance-ranked memory retrieval with configurable scoring and filtering (k1=1.5, b=0.75)
+- **Graph Connections** — Bidirectional edges between memory nodes for associative traversal
+- **Canonical Tag Schema** — Enforced tagging (`topic`, `scope`, `kind`, `layer`) for structured knowledge organization
+- **Emotional Metadata** — Optional `emotional_valence` (-1–1) and `intensity` (0–1) per memory
+- **Memory Archetypes** — Automatic archetype assignment (Scholar, Merchant, Mystic, Guard) per district
+- **Persistence** — JSON-based durable storage at `~/.neurodivergent-memory/memories.json`
+- **11 Tools** — `store_memory`, `retrieve_memory`, `search_memories`, `delete_memory`, `connect_memories`, `traverse_from`, `related_to`, `list_memories`, `memory_stats`, `import_memories`, `update_memory`
+- **2 Prompts** — `explore_memory_city`, `synthesize_memories`
+- **Resources** — `memory://` URI scheme for accessing memories and districts
+- **Docker Support** — Multi-platform container images (amd64, arm64) with provenance and SBOM attestation
+- **Security** — npm provenance publishing, container attestation, checksums on release artifacts
+
+### Fixed
+
+- Test script hang prevention: Added adaptive timeout and completion detection to prevent indefinite stdin blocking
+
+### Known Limitations (as of v0.1.1)
+
+- Single-file persistence — no Journal/WAL pattern; risk of data loss on unclean shutdown
+- No concurrency control — unsafe for simultaneous writes from multiple agents
+- Static districts — cannot adapt semantic organization per use case
+- Basic query language — BM25 ranking ignores agent goals or context
+- No observability — no logging, metrics, or debug endpoints
+- No resource controls — unbounded memory growth potential
+
+These limitations are tracked on the [[Roadmap]].
+
+---
+
+## Agentic Value — Current State (v0.1.3)
 
 ### Current Strengths
 
@@ -75,4 +114,4 @@ The project remains pre-1.0 and is not yet suitable for high-criticality product
 
 ---
 
-> See also: [[Architecture]] · [[Roadmap]] · [[White-Paper]]
+> See also: [[Architecture]] · [[Roadmap]] · [[Experiment-Report]] · [[White-Paper]]
