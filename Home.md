@@ -1,6 +1,6 @@
 # Neurodivergent Memory MCP Server
 
-> **Status:** Research Preview (pre-1.0) · **Current Version:** 0.1.3 · **Released:** 2026-03-28
+> **Status:** Research Preview (pre-1.0) · **Current Version:** 0.1.8 · **Released:** 2026-03-28
 
 [![npm](https://img.shields.io/npm/v/neurodivergent-memory?logo=npm)](https://www.npmjs.com/package/neurodivergent-memory) [![Docker](https://img.shields.io/docker/v/twgbellok/neurodivergent-memory?logo=docker&label=docker)](https://hub.docker.com/r/twgbellok/neurodivergent-memory) [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -12,7 +12,7 @@ A TypeScript-based MCP server implementing a memory system inspired by neurodive
 |---|---|
 | [[Architecture]] | District model, tag schema, archetypes, tools, retrieval, and graph operations |
 | [[Getting Started]] | Installation, Claude Desktop config, Docker, and MCP Inspector |
-| [[Release Notes]] | Full changelog from v0.1.1 through v0.1.3 |
+| [[Release Notes]] | Full changelog from v0.1.1 through v0.1.8 |
 | [[Roadmap]] | Milestones from 0.2.x through 1.0.0 |
 | [[Experiment Report]] | Smoke test results, performance metrics, and validation |
 | [[White Paper]] | Full research preview white paper (v0.1.3) |
@@ -21,24 +21,10 @@ A TypeScript-based MCP server implementing a memory system inspired by neurodive
 
 ```mermaid
 flowchart LR
-  A[Client MCP Request] --> B[MCP Server Stdio Transport]
-  B --> C{Request Type}
-  C -->|Tools| D[Tool Handler]
-  C -->|Resources| E[Resource Handler]
-  C -->|Prompts| F[Prompt Handler]
-
-  D --> G[NeurodivergentMemory Core]
-  E --> G
-  F --> G
-
-  G --> H[Memory Graph Store]
-  G --> I[BM25 Index]
-  H --> J[Persisted JSON Snapshot]
-
-  D --> K[MCP JSON Response]
-  E --> K
-  F --> K
-  K --> A
+  A[MCP Client] -->|stdio| B[MCP Server]
+  B --> C[BM25 Index]
+  B --> D[Memory Graph Store]
+  D --> E[Persisted JSON]
 ```
 
 - Memory operations update both graph state and BM25 index.
@@ -73,25 +59,29 @@ Uses **Okapi BM25** ranking (k1=1.5, b=0.75) — no embeddings or cloud calls re
 ## Installation
 
 ### npm
+
 ```bash
 npm install neurodivergent-memory
 ```
 
 ### Docker Hub
+
 ```bash
 docker run --rm -i twgbellok/neurodivergent-memory:latest
 ```
 
 ### GitHub Container Registry
+
 ```bash
-docker pull ghcr.io/jmeyer1980/neurodivergent-memory:0.1.3
+docker pull ghcr.io/jmeyer1980/neurodivergent-memory:0.1.8
 ```
 
 For full setup instructions including Claude Desktop configuration, see [[Getting Started]].
 
 ## Readiness Position
 
-Release 0.1.3 is:
+Release 0.1.8 is:
+
 - **Ready for** research use, controlled pilots, and single-agent memory workflows.
 - **Not yet ready for** production-scale, multi-tenant, or high-criticality deployments.
 
@@ -100,3 +90,5 @@ This is intentional and consistent with semantic versioning expectations for 0.x
 ## Author
 
 Jerimiah Meyer (Jerry) — [GitHub](https://github.com/jmeyer1980)
+
+> See also: [[Architecture]] · [[Getting Started]] · [[Release Notes]] · [[Roadmap]]
