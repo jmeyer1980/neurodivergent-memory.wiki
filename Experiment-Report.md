@@ -2,15 +2,18 @@
 
 > Back to [[Home]]
 
-**Test Date:** 2026-03-28 · **Server Version:** 0.1.1 · **Scenario:** "Executive Function Support Network"
+**Test Date:** 2026-03-28 · **Server Version:** 0.1.1 · **Status:** Historical baseline scenario
 
-A real-world smoke test of the neurodivergent-memory MCP server, designed as a realistic scenario for managing ADHD executive dysfunction. All 32 MCP operations succeeded (100% success rate).
+A real-world baseline smoke test of the neurodivergent-memory MCP server, designed as a realistic scenario for managing ADHD executive dysfunction. This page documents the original v0.1.1 validation scenario and remains useful as a conceptual example, but the current release line is v0.2.0 with WAL persistence, concurrency safety, structured error handling, loop telemetry, and benchmark baselines.
+
+For current release status, see [[Release-Notes]], [[Roadmap]], and the repository benchmark artifacts.
 
 ---
 
 ## Scenario Overview
 
 **Problem Statement**: Executive dysfunction (task initiation paralysis) as experienced with ADHD:
+
 - Amygdala hyperactivation in response to task ambiguity
 - Time blindness (no dopamine gradient) preventing task urgency perception
 - Perfectionism creating fear-based goal setting
@@ -24,7 +27,7 @@ A real-world smoke test of the neurodivergent-memory MCP server, designed as a r
 
 The test created 8 memories across all 5 districts:
 
-```
+```hierarchy
 ┌─ logical_analysis (Scholar)
 │  └─ Executive dysfunction root causes (amygdala + dopamine)
 ├─ emotional_processing (Mystic)
@@ -38,6 +41,7 @@ The test created 8 memories across all 5 districts:
 ```
 
 **Connections established (6 edges):**
+
 - `memory_1 ↔ memory_2` (Executive dysfunction ↔ Shame cycle)
 - `memory_2 ↔ memory_4` (Shame cycle ↔ Risks)
 - `memory_1 ↔ memory_3` (Root cause ↔ Intervention)
@@ -64,8 +68,9 @@ The test created 8 memories across all 5 districts:
 
 ### BM25 Semantic Search ✅
 
-**Query: "time blindness dopamine task initiation"**
-```
+#### **Query: "time blindness dopamine task initiation"**
+
+```log
 1. memory_1 [1.000] — Executive dysfunction (Scholar)
 2. memory_5 [0.360] — Systems insight
 3. memory_3 [0.317] — Intervention strategy
@@ -73,15 +78,17 @@ The test created 8 memories across all 5 districts:
 5. memory_6 [0.154] — Current task
 ```
 
-**Query: "perfectionism risk" + tag filter `topic:adhd-risks`**
-```
+#### **Query: "perfectionism risk" + tag filter `topic:adhd-risks`**
+
+```log
 1. memory_4 [1.000] — Risk assessment (Guard)
 2. memory_2 [0.461] — Shame cycle
 3. memory_1 [0.230] — Executive dysfunction
 ```
 
-**Query: "systems design chaos" in `creative_synthesis` district**
-```
+#### **Query: "systems design chaos" in `creative_synthesis` district**
+
+```list
 1. memory_5 [1.000] — Systems insight (Mystic)
 ```
 
@@ -89,7 +96,7 @@ District filtering, tag filtering, and relevance ranking all working correctly.
 
 ### Graph Connections ✅
 
-```
+```log
 Total connections: 6
   5 bidirectional (10 directed edges)
   1 unidirectional (1 directed edge)
@@ -101,7 +108,7 @@ Orphaned memories: 7
 
 BFS from `memory_1` (Executive dysfunction) at depth 2:
 
-```
+```log
 Hop 1: memory_2 (shame cycle), memory_3 (intervention)
 Hop 2: memory_4 (risks), memory_5 (systems insight)
 Total: 4 memories reachable
@@ -110,7 +117,8 @@ Total: 4 memories reachable
 ### Associative Retrieval ✅
 
 Related to `memory_3` (Intervention strategy):
-```
+
+```log
 1. [1.000] memory_1 — Direct connection (root cause)
 2. [0.849] memory_5 — Direct connection (systems insight)
 3. [0.603] memory_4 — Connected via memory_2
@@ -148,13 +156,17 @@ All 8 memories survived server restart. Run 2 produced 16 total memories (8 + 8)
 ## Key Discoveries
 
 ### Semantic Understanding
+
 BM25 search correctly identifies conceptually related memories, not just keyword matches:
+
 - Shame cycle → semantically related to perfectionism → risk
 - Time blindness → related to dopamine gradient → task initiation
 - Systems failures (insufficient feedback) → map to ADHD symptoms
 
 ### Narrative Coherence
+
 The 5-district + archetype system provides natural storytelling:
+
 - **Scholar** diagnoses the problem
 - **Mystic** acknowledges the pain
 - **Merchant** proposes solutions
@@ -164,7 +176,9 @@ The 5-district + archetype system provides natural storytelling:
 This mirrors how neurodivergent cognition actually works: associative, multi-perspective, integrative.
 
 ### Non-Linear Organization
+
 Memories form a knowledge graph where:
+
 - Root causes connect to emotional impacts
 - Emotional impacts inform risks
 - Risks motivate interventions
@@ -203,7 +217,7 @@ Memories form a knowledge graph where:
 
 ## Conclusion
 
-The neurodivergent-memory MCP server demonstrates conceptual soundness, technical robustness, real-world utility, and performance adequacy. Appears ready for v0.1.1 release and real-world adoption at research/pilot scale.
+The neurodivergent-memory MCP server demonstrated conceptual soundness and early real-world utility at the v0.1.1 research-preview stage. Since this experiment was first run, the project has advanced to v0.2.0 with stronger persistence, concurrency protection, structured operator-facing errors, loop telemetry, and published benchmark baselines.
 
 ---
 

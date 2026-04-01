@@ -8,7 +8,7 @@ This page covers all installation paths, configuration for Claude Desktop, Docke
 
 ## Prerequisites
 
-- **Node.js 20 LTS** or later
+- **Node.js 24 LTS** or later
 - npm (included with Node.js)
 - Claude Desktop (for MCP integration) or any MCP-compatible client
 
@@ -40,14 +40,14 @@ npm run watch
 ### Option 2: Docker Hub
 
 ```bash
-docker run --rm -i twgbellok/neurodivergent-memory:latest
+docker run --rm -i -e NEURODIVERGENT_MEMORY_DIR=/data -v ndm-data:/data twgbellok/neurodivergent-memory:0.2.0
 ```
 
 ### Option 3: GitHub Container Registry
 
 ```bash
-docker pull ghcr.io/jmeyer1980/neurodivergent-memory:0.1.3
-docker run --rm -i ghcr.io/jmeyer1980/neurodivergent-memory:0.1.3
+docker pull ghcr.io/jmeyer1980/neurodivergent-memory:0.2.0
+docker run --rm -i -e NEURODIVERGENT_MEMORY_DIR=/data -v ndm-data:/data ghcr.io/jmeyer1980/neurodivergent-memory:0.2.0
 ```
 
 ---
@@ -79,7 +79,10 @@ Add the server to your Claude Desktop config file:
   "mcpServers": {
     "neurodivergent-memory": {
       "command": "npx",
-      "args": ["-y", "neurodivergent-memory"]
+      "args": ["-y", "neurodivergent-memory@0.2.0"],
+      "env": {
+        "NEURODIVERGENT_MEMORY_FILE": "C:\\Users\\YOUR_USER\\.neurodivergent-memory\\memories.json"
+      }
     }
   }
 }
@@ -92,7 +95,16 @@ Add the server to your Claude Desktop config file:
   "mcpServers": {
     "neurodivergent-memory": {
       "command": "docker",
-      "args": ["run", "--rm", "-i", "twgbellok/neurodivergent-memory:latest"]
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-e",
+        "NEURODIVERGENT_MEMORY_DIR=/data",
+        "-v",
+        "C:\\Users\\YOUR_USER\\.neurodivergent-memory:/data",
+        "twgbellok/neurodivergent-memory:0.2.0"
+      ]
     }
   }
 }
@@ -102,13 +114,25 @@ Add the server to your Claude Desktop config file:
 
 ## Memory Persistence
 
-Memories are automatically saved to:
+Memories are persisted using a snapshot plus write-ahead log model:
 
-```
+```path
 ~/.neurodivergent-memory/memories.json
 ```
 
-This file is created on first use and restored on every server startup. No configuration required.
+and:
+
+```path
+~/.neurodivergent-memory/memories.json.wal.jsonl
+```
+
+These files are created on first use and restored on server startup. In practice, explicit configuration is better than relying on home-directory defaults, especially when mixing Docker and native `npx` clients.
+
+Recommended cross-client rule: point every client at the same canonical snapshot path with `NEURODIVERGENT_MEMORY_FILE` or the same canonical directory with `NEURODIVERGENT_MEMORY_DIR`.
+
+### Docker Upgrade Note
+
+As of v0.2.0 the container runs as the `node` user. Older mounts targeting `/root/.neurodivergent-memory` are no longer discovered automatically. Re-mount the same host volume either at `/data` with `NEURODIVERGENT_MEMORY_DIR=/data`, or at `/home/node/.neurodivergent-memory`.
 
 ---
 
@@ -133,7 +157,7 @@ The Inspector will print a URL you can open in your browser to:
 
 Once connected through Claude Desktop or the Inspector, try these operations to verify everything is working:
 
-```
+```log
 1. store_memory — Create a test memory in logical_analysis
 2. search_memories — Search for the content you just stored
 3. memory_stats — Confirm the memory count is 1
@@ -142,11 +166,17 @@ Once connected through Claude Desktop or the Inspector, try these operations to 
 
 All operations should complete in under 100ms.
 
+For a deterministic live readiness check of `project_id` support, run:
+
+```bash
+npm run smoke:project-id
+```
+
 ---
 
 ## Release Security
 
-- GitHub Actions runs on **Node.js 20 LTS** for CI and release automation
+- GitHub Actions runs on **Node.js 24 LTS** for CI and release automation
 - npm publishes use **OIDC provenance** with `npm publish --provenance --access public`
 - Docker images are built with **Buildx**, published to Docker Hub, and emitted with **SBOM** and **provenance** metadata
 - GitHub Actions generates **artifact attestations** for the npm tarball and the pushed container image digest
@@ -154,4 +184,4 @@ All operations should complete in under 100ms.
 
 ---
 
-> See also: [[Architecture]] · [[Release Notes]] · [[Experiment Report]]
+> See also: [[Architecture]] · [[Release-Notes]] · [[Experiment-Report]]

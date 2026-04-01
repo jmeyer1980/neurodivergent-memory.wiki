@@ -146,4 +146,4 @@ Improves package visibility in GitHub by publishing container images to GitHub C
 - No observability — no logging, metrics, or debug endpoints *(partially resolved in v0.2.0)*
 - No resource controls — unbounded memory growth potential
 
-> See also: [[Architecture]] · [[Getting Started]] · [[Roadmap]]
+> See also: [[Architecture]] · [[Getting-Started]] · [[Roadmap]]

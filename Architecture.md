@@ -2,7 +2,7 @@
 
 > Back to [[Home]]
 
-This page describes the full technical design of the Neurodivergent Memory MCP Server: the district model, memory archetypes, canonical tag schema, tools, resources, prompts, retrieval, emotional metadata, and persistence.
+This page describes the current technical design of the Neurodivergent Memory MCP Server as of v0.2.0: the district model, archetypes, canonical tags, prompts, retrieval model, persistence, and the trust-and-telemetry foundation added in the latest release.
 
 ---
 
@@ -18,7 +18,7 @@ Memories are partitioned into five cognitive districts that provide intentional 
 | `vigilant_monitoring` | Guard | Awareness, safety concerns, protective thinking |
 | `creative_synthesis` | Mystic | Novel connections, creative insights, innovative thinking |
 
-The district model is inspired by how neurodivergent cognition naturally partitions attention across parallel, non-linear contexts. Rather than flattening all memories into a single namespace, districts let agents — and humans — scope recall intentionally.
+The district model is rooted in FractalSemantics addressing, where every entity inherits ancestry from a single anchor point called **LUCA** (Last Universal Common Ancestor). The five canonical districts are the five direct children of LUCA in the default schema.
 
 Cross-district connections are fully supported via the graph layer.
 
@@ -34,8 +34,6 @@ Each memory is automatically assigned a narrative archetype based on its distric
 | **Merchant** | `practical_execution` | Proposes solutions, action-oriented |
 | **Mystic** | `emotional_processing`, `creative_synthesis` | Acknowledges experience, cross-domain insight |
 | **Guard** | `vigilant_monitoring` | Identifies threats, monitors risks |
-
-This provides an elegant narrative framing for organizing thoughts across different cognitive modes.
 
 ---
 
@@ -60,10 +58,10 @@ Each memory can optionally carry emotional metadata:
 
 | Field | Range | Description |
 |---|---|---|
-| `emotional_valence` | -1.0 to 1.0 | Emotional charge or affective tone (negative to positive) |
+| `emotional_valence` | -1.0 to 1.0 | Emotional charge or affective tone |
 | `intensity` | 0.0 to 1.0 | Mental energy or importance weight |
 
-These fields are optional but enable emotional-context filtering in search queries.
+These fields remain optional but enable affect-aware filtering during retrieval.
 
 ---
 
@@ -71,17 +69,17 @@ These fields are optional but enable emotional-context filtering in search queri
 
 | Tool | Description |
 |---|---|
-| `store_memory` | Create new memory nodes with optional emotional valence and intensity |
-| `retrieve_memory` | Fetch a specific memory by ID and increment access count |
-| `update_memory` | Modify content, tags, district, emotional_valence, or intensity |
+| `store_memory` | Create new memory nodes with optional emotional metadata and optional `project_id` attribution |
+| `retrieve_memory` | Fetch a specific memory by ID |
+| `update_memory` | Modify content, tags, district, emotional metadata, and project attribution |
 | `delete_memory` | Remove a memory and all its connections |
 | `connect_memories` | Create bidirectional edges between memory nodes |
-| `search_memories` | BM25-ranked search with optional filters (district, tags, emotional valence, intensity, min_score) |
+| `search_memories` | BM25-ranked search with optional district, tag, emotional, and `project_id` filters |
 | `traverse_from` | Graph traversal up to N hops from a starting memory |
-| `related_to` | Find memories by graph proximity + BM25 semantic blend |
-| `list_memories` | Paginated listing with optional district/archetype filters |
-| `memory_stats` | Aggregate statistics (totals, per-district counts, most-accessed, orphans) |
-| `import_memories` | Bulk-seed memories from JSON array |
+| `related_to` | Find memories by graph proximity plus BM25 semantic blend |
+| `list_memories` | Paginated listing with optional district, archetype, and `project_id` filters |
+| `memory_stats` | Aggregate statistics with per-district and per-project breakdowns, most-accessed entries, and loop telemetry |
+| `import_memories` | Bulk-seed memories from a JSON array, including mixed records with and without `project_id` |
 
 ---
 
@@ -89,9 +87,9 @@ These fields are optional but enable emotional-context filtering in search queri
 
 Memories are accessible as MCP resources via `memory://` URIs.
 
-- Explore memory districts and individual memories
-- Each resource includes content, tags, emotional metadata, and connection information
-- Access memories as JSON resources with full metadata
+- Explore memory districts and individual memories.
+- Each resource includes content, tags, emotional metadata, and connection information.
+- District resources pair naturally with the `explore_memory_city` prompt.
 
 ---
 
@@ -112,55 +110,71 @@ The system uses **Okapi BM25** (k1=1.5, b=0.75) for ranked lexical search over m
 
 ### Graph Traversal
 
-Memories are connected via explicit typed relationships. Graph traversal allows the server to:
+Memories are connected via explicit relationships. Graph traversal allows the server to:
 
-- Surface associatively linked memories during retrieval
-- Trace chains of related context across districts
-- Support future goal-aware and orchestration-aware retrieval strategies
+- Surface associatively linked memories during retrieval.
+- Trace chains of related context across districts.
+- Support future goal-aware and orchestration-aware retrieval strategies.
 
 ### Associative Retrieval (`related_to`)
 
 The `related_to` tool uses a hybrid ranking approach:
 
-- **Hop proximity** — directly connected memories score higher
-- **BM25 semantic relevance** — distant memories scored by content match
-- Blend creates a natural associative recall pattern
+- **Hop proximity**: directly connected memories score higher.
+- **BM25 semantic relevance**: more distant memories are scored by content match.
+- The blend creates a natural associative recall pattern.
 
 ### Memory Statistics
 
-The `memory_stats` tool exposes aggregate health data: total counts, per-district breakdown, most-accessed memories, orphan detection, and connected subgraph analysis.
+The `memory_stats` tool exposes aggregate health data, including total counts, per-district and per-project breakdowns, most-accessed memories, orphan detection, and observe-only loop telemetry counters.
 
 ---
 
 ## Persistence
 
-Memories are automatically persisted to:
+v0.2.0 uses a snapshot plus write-ahead log (WAL) model.
 
-```
-~/.neurodivergent-memory/memories.json
-```
+- Mutating operations append to `memories.json.wal.jsonl` first.
+- The in-memory graph is updated after the journal write.
+- On startup, the server loads `memories.json`, replays WAL entries, compacts to a fresh snapshot, then truncates the WAL.
 
-The graph is restored on server startup. Every write operation updates the JSON snapshot immediately.
+By default, persistence resolves under the user home directory, typically at `~/.neurodivergent-memory/memories.json`, but explicit configuration is preferred for cross-client consistency.
 
-**Current limitations** (tracked in [[Roadmap]]):
-- Single-file persistence — no journal/WAL pattern
-- No concurrency control — unsafe for simultaneous writes from multiple agents
-- Unbounded memory growth potential
+Supported environment variables include:
+
+- `NEURODIVERGENT_MEMORY_FILE`
+- `NEURODIVERGENT_MEMORY_DIR`
+- `NEURODIVERGENT_MEMORY_MAX`
+- `NEURODIVERGENT_MEMORY_EVICTION`
+- `NEURODIVERGENT_MEMORY_QUEUE_DEPTH`
+- `NEURODIVERGENT_MEMORY_WIP_LIMIT`
+
+Current known limit: write serialization is process-local. Shared storage across multiple live server processes is still effectively a single-writer-at-a-time scenario until later roadmap work lands.
+
+---
+
+## Trust & Telemetry Additions in v0.2.0
+
+- Structured Pino logging on the write path.
+- Stable NM_E error taxonomy for operator-facing failures.
+- Async write mutex plus bounded queue backpressure.
+- Observe-only loop telemetry for repetition, similarity, and ping-pong patterns.
+- Published benchmark baseline for 1k, 5k, and 10k memory datasets.
 
 ---
 
 ## Design Philosophy
 
-The architecture is explicitly built for **non-linear cognition**. Rather than assuming a single flat thread of recall, it:
+The architecture is explicitly built for non-linear cognition. Rather than assuming a single flat thread of recall, it:
 
-1. Partitions context into districts with intentional boundaries
-2. Applies structured metadata so any entry is independently navigable
-3. Uses graph relationships to honor associative, non-sequential memory patterns
-4. Ranks retrieval by relevance rather than insertion order
-5. Carries emotional metadata so affective context is preserved alongside factual content
+1. Partitions context into districts with intentional boundaries.
+2. Applies structured metadata so any entry is independently navigable.
+3. Uses graph relationships to honor associative, non-sequential memory patterns.
+4. Ranks retrieval by relevance rather than insertion order.
+5. Carries emotional metadata so affective context is preserved alongside factual content.
 
-This makes the system natural for neurodivergent users and well-suited for multi-agent workflows where different agents operate in different cognitive modes simultaneously.
+This makes the system natural for neurodivergent users and well-suited for research workflows, controlled pilots, and emerging multi-agent coordination patterns.
 
 ---
 
-> See also: [[Getting Started]] · [[Release Notes]] · [[Roadmap]] · [[White Paper]]
+> See also: [[Getting-Started]] · [[Release-Notes]] · [[Roadmap]] · [[White-Paper]]

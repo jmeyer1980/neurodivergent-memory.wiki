@@ -11,11 +11,11 @@ A TypeScript-based MCP server implementing a memory system inspired by neurodive
 | Page | Description |
 |---|---|
 | [[Architecture]] | District model, tag schema, archetypes, tools, retrieval, and graph operations |
-| [[Getting Started]] | Installation, Claude Desktop config, Docker, and MCP Inspector |
-| [[Release Notes]] | Full changelog from v0.1.1 through v0.2.0 |
+| [[Getting-Started]] | Installation, Claude Desktop config, Docker, and MCP Inspector |
+| [[Release-Notes]] | Full changelog from v0.1.1 through v0.2.0 |
 | [[Roadmap]] | Milestones from 0.3.x through 1.0.0 |
-| [[Experiment Report]] | Smoke test results, performance metrics, and validation |
-| [[White Paper]] | Full research preview white paper (v0.1.3) |
+| [[Experiment-Report]] | Historical baseline experiment plus current validation context |
+| [[White-Paper]] | Current research-preview white paper for v0.2.0 |
 
 ## Model Flow
 
@@ -67,23 +67,23 @@ Uses **Okapi BM25** ranking (k1=1.5, b=0.75) — no embeddings or cloud calls re
 
 ### npm
 
-```
+```powershell
 npm install neurodivergent-memory
 ```
 
 ### Docker Hub
 
-```
+```powershell
 docker run --rm -i twgbellok/neurodivergent-memory:latest
 ```
 
 ### GitHub Container Registry
 
-```
+```powershell
 docker pull ghcr.io/jmeyer1980/neurodivergent-memory:0.2.0
 ```
 
-For full setup instructions including Claude Desktop configuration, see [[Getting Started]].
+For full setup instructions including Claude Desktop configuration, see [[Getting-Started]].
 
 ## Readiness Position
 
@@ -98,4 +98,4 @@ This is intentional and consistent with semantic versioning expectations for 0.x
 
 Jerimiah Meyer (Jerry) — [GitHub](https://github.com/jmeyer1980)
 
-> See also: [[Architecture]] · [[Getting Started]] · [[Release Notes]] · [[Roadmap]]
+> See also: [[Architecture]] · [[Getting-Started]] · [[Release-Notes]] · [[Roadmap]]
