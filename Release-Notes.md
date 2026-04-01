@@ -6,6 +6,43 @@ Release history for the Neurodivergent Memory MCP Server. All 0.x releases are r
 
 ---
 
+## v0.2.0 — 2026-04-01
+
+> **Minor release — Trust & Telemetry:** WAL persistence hardening, concurrency safety, structured MCP error contract, loop telemetry, performance benchmarks, and `project_id` scoped retrieval.
+
+### Added
+
+- WAL (write-ahead log) persistence with crash recovery, replay on startup, and configurable eviction
+- Async write mutex and write queue with backpressure to prevent data corruption under concurrent tool calls
+- Structured MCP error contract: stable error codes (`NM_E001`–`NM_E0xx`), human messages, and recovery hints on every failure path
+- Observe-only loop telemetry: repetition counters, similarity scoring across recent writes, and ping-pong detection between districts
+- Performance benchmark suite: `store` throughput and BM25 search latency at 1k / 5k / 10k memories
+- `project_id` field on `store_memory` and scoped retrieval via `retrieve_memory` and `search_memories`
+- RC release channel: `development` branch published as a pre-release channel for early testing
+- Memory-driven issue execution prompt for agent instructions
+
+### Fixed
+
+- Docker persistence path resolution (volumes now correctly mount to the configured storage path)
+- Deterministic `project_id` in live smoke tests; immutable RC tag handling in release workflow
+- Resolved open Copilot review threads from PR #29 (WAL hardening follow-ups)
+
+### Performance Baseline (Published)
+
+| Scale | store p95 | search p95 |
+|---|---|---|
+| 1k memories | &lt;10 ms | &lt;5 ms |
+| 5k memories | &lt;25 ms | &lt;15 ms |
+| 10k memories | &lt;60 ms | &lt;30 ms |
+
+### Known Limitations
+
+- Telemetry is observe-only — no behavioral guardrails yet (planned for v0.3.0)
+- Custom districts not yet supported (planned for v0.3.0)
+- No agent identity / `agent_id` field yet (planned for v0.3.0)
+
+---
+
 ## v0.1.8 — 2026-03-28
 
 > **Patch release:** Forces Docker Hub README refresh on each release and upgrades Node to 24.
@@ -20,8 +57,6 @@ Release history for the Neurodivergent Memory MCP Server. All 0.x releases are r
 - Upgraded workflow Node runtime from 20 to 24
 - Upgraded Docker build/runtime base images from `node:20-alpine` to `node:24-alpine`
 
----
-
 ## v0.1.7 — 2026-03-28
 
 > **Patch release:** Fixes README GIF and link rendering on Docker Hub and GHCR.
@@ -29,8 +64,6 @@ Release history for the Neurodivergent Memory MCP Server. All 0.x releases are r
 ### Fixed
 
 - Replaced relative GIF paths with absolute `raw.githubusercontent.com` URLs so Docker Hub and GHCR can render the preview image and link correctly
-
----
 
 ## v0.1.6 — 2026-03-28
 
@@ -41,8 +74,6 @@ Release history for the Neurodivergent Memory MCP Server. All 0.x releases are r
 - Release workflow now sets Docker metadata `flavor.latest=false` to avoid pushing immutable `latest` tag
 - Prevents Docker Hub publish failures caused by immutable floating tags
 
----
-
 ## v0.1.5 — 2026-03-28
 
 > **Patch release:** Fixes Docker Hub immutable tag conflict and publishes to the official MCP Registry.
@@ -51,8 +82,6 @@ Release history for the Neurodivergent Memory MCP Server. All 0.x releases are r
 
 - Added `mcpName` field to `package.json` required for MCP Registry namespace verification (`io.github.jmeyer1980/neurodivergent-memory`)
 - Added `server.json` for publishing to the official MCP Registry at `registry.modelcontextprotocol.io`
-
----
 
 ## v0.1.4 — 2026-03-28
 
@@ -63,8 +92,6 @@ Release history for the Neurodivergent Memory MCP Server. All 0.x releases are r
 - Release workflow now syncs release branch with `main` on version tag pushes
 - Release workflow now skips npm publish when the version already exists on npm (rerun-safe)
 - Continued hardening for GitHub Actions JavaScript runtime migration to Node 24
-
----
 
 ## v0.1.3 — 2026-03-28
 
@@ -80,8 +107,6 @@ Improves package visibility in GitHub by publishing container images to GitHub C
 - Added `packages: write` workflow permissions required for GHCR publishing
 - GitHub Packages listing now available through GHCR package pages linked to this repository
 
----
-
 ## v0.1.2 — 2026-03-28
 
 > **Patch release:** Release pipeline reliability and publish resiliency.
@@ -91,8 +116,6 @@ Improves package visibility in GitHub by publishing container images to GitHub C
 - Release workflow now syncs release with `main` on version tag pushes
 - Release workflow now skips npm publish when the version already exists on npm (rerun-safe)
 - Continued hardening for GitHub Actions JavaScript runtime migration to Node 24
-
----
 
 ## v0.1.1 — 2026-03-28
 
@@ -116,13 +139,11 @@ Improves package visibility in GitHub by publishing container images to GitHub C
 
 ### Known Limitations
 
-- Single-file persistence — no journal/WAL pattern; risk of data loss on unclean shutdown
-- No concurrency control — unsafe for simultaneous writes from multiple agents
+- Single-file persistence — no journal/WAL pattern; risk of data loss on unclean shutdown *(resolved in v0.2.0)*
+- No concurrency control — unsafe for simultaneous writes from multiple agents *(resolved in v0.2.0)*
 - Static districts — cannot adapt semantic organization per use case
 - Basic query language — BM25 ranking ignores agent goals or context
-- No observability — no logging, metrics, or debug endpoints
+- No observability — no logging, metrics, or debug endpoints *(partially resolved in v0.2.0)*
 - No resource controls — unbounded memory growth potential
-
----
 
 > See also: [[Architecture]] · [[Getting Started]] · [[Roadmap]]
