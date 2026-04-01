@@ -16,6 +16,6 @@
 
 ---
 
-**v0.1.8** · Research Preview
+**v0.2.0** · Research Preview
 
 [npm](https://www.npmjs.com/package/neurodivergent-memory) · [Docker Hub](https://hub.docker.com/r/twgbellok/neurodivergent-memory) · [GHCR](https://ghcr.io/jmeyer1980/neurodivergent-memory)
