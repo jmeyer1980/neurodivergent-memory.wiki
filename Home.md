@@ -1,6 +1,6 @@
 # Neurodivergent Memory MCP Server
 
-> **Status:** Research Preview (pre-1.0) · **Latest Published Release:** 0.2.0 · **Main Branch:** active 0.3.0 development
+> **Status:** Research Preview (pre-1.0) · **Latest Published Release:** 0.2.0 · **Current Development Focus:** v0.3.0 release readiness
 
 [![npm](https://img.shields.io/npm/v/neurodivergent-memory?logo=npm)](https://www.npmjs.com/package/neurodivergent-memory) [![Docker](https://img.shields.io/docker/v/twgbellok/neurodivergent-memory?logo=docker&label=docker)](https://hub.docker.com/r/twgbellok/neurodivergent-memory) [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -12,7 +12,7 @@ A TypeScript-based MCP server implementing a memory system inspired by neurodive
 |---|---|
 | [[Architecture]] | District model, tag schema, archetypes, tools, retrieval, and graph operations |
 | [[Getting-Started]] | Installation, Claude Desktop config, Docker, and MCP Inspector |
-| [[Release-Notes]] | Full changelog from v0.1.1 through v0.2.0 |
+| [[Release-Notes]] | Published release history plus current unreleased v0.3.0 development snapshot |
 | [[Roadmap]] | Milestones from 0.3.x through 1.0.0 |
 | [[Experiment-Report]] | Historical baseline experiment plus current validation context |
 | [[White-Paper]] | Current research-preview white paper for v0.2.0 |
@@ -62,7 +62,7 @@ graph TD
 
 ### Semantic Search
 
-Uses **Okapi BM25** ranking (k1=1.5, b=0.75) — no embeddings or cloud calls required.
+Uses **Okapi BM25** ranking (k1=1.5, b=0.75) with optional goal context, recency bias, and epistemic-status filtering — no embeddings or cloud calls required.
 
 ## Installation
 

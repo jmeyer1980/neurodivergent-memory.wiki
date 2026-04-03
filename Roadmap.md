@@ -8,7 +8,7 @@ This page tracks the milestones from the current research preview toward the 1.0
 
 ---
 
-## Current Position: v0.2.0 (Research Preview)
+## Current Position: v0.2.0 Published, v0.3.0 in Release Readiness
 
 The project is in active pre-1.0 development. All 0.x releases should be interpreted as:
 
@@ -16,6 +16,20 @@ The project is in active pre-1.0 development. All 0.x releases should be interpr
 - **Not ready for** production-scale, multi-tenant, or high-criticality deployments.
 
 This position is intentional and consistent with semantic versioning conventions for 0.x software.
+
+## Release-Readiness Snapshot (2026-04-03)
+
+The v0.3.0 feature set is effectively implemented on the development branch. Release readiness now centers on final documentation alignment, audit cleanup, and release execution rather than unresolved core feature delivery.
+
+| Track | Status | Notes |
+|---|---|---|
+| Distillation Layer | Delivered | `distill_memory` landed and is covered by tests |
+| Loop Behavior Guardrails | Delivered | no-net-new-info warnings, distillation suggestions, optional cooldown |
+| Agent Identity | Delivered | `agent_id` attribution on writes and in `memory_stats` |
+| Goal-Aware & Contextual Retrieval | Delivered | `context`, `recency_weight`, intensity filters, and retrieval ranking updates |
+| LUCA-Addressed Custom Districts | Delivered | `register_district` and inherited archetypes landed |
+| Import & Storage Diagnostics UX | Delivered | `storage_diagnostics`, `file_path`, `dry_run`, dedupe, migration controls |
+| Epistemic Status Consistency | Delivered | planning-task draft default plus `epistemic_statuses` filter parity across retrieval tools |
 
 ## Release History
 
@@ -80,7 +94,7 @@ For full details see [[Release-Notes]].
 
 ---
 
-### v0.3.0 — Distillation & Contextual Intelligence
+### ✅ v0.3.0 — Distillation & Contextual Intelligence *(Implemented on development branch; pending published release)*
 
 > Theme: Make the server aware of who is asking, why they are asking, and how to translate signal without losing it.
 
@@ -112,6 +126,7 @@ For full details see [[Release-Notes]].
 - Context string is BM25-scored against memory content and blended into ranking — higher relevance to declared goal boosts score
 - Add `recency_weight` parameter to `search_memories` — bias retrieval toward recent vs. well-established memories
 - Add `min_intensity` / `max_intensity` filter to `search_memories` (emotional intensity filtering)
+- Add `epistemic_statuses` filters across retrieval surfaces and default new `practical_execution` task memories to `draft` when callers omit status
 
 #### **LUCA-Addressed Custom Districts**
 
@@ -129,7 +144,7 @@ For full details see [[Release-Notes]].
 - Add dedupe policies for import (`none | content_hash | content_plus_tags`) and return dedupe reason codes for skipped rows
 - Define migration semantics for snapshot import (`preserve_ids` and `merge_connections` policy flags) with explicit safety constraints and rejection behavior
 
-Primary tracker: Issue #49 for file-path import support.
+Primary tracker: Issue #49 covered file-path import support; the remaining consistency follow-up was closed by Issue #74.
 
 ### v0.4.0 — Council & Multi-Agent Orchestration
 

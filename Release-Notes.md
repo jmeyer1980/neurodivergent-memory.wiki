@@ -6,6 +6,29 @@ Release history for the Neurodivergent Memory MCP Server. All 0.x releases are r
 
 ---
 
+## Unreleased — current v0.3.0 development snapshot
+
+> **Release-readiness snapshot as of 2026-04-03:** the development branch has the planned v0.3.0 features merged, but they are not yet published as a tagged npm or container release.
+
+### Delivered on the active branch
+
+- `distill_memory` for structured emotional-to-logical translation
+- Behavioral loop guardrails on top of telemetry, including no-net-new-info warnings and distillation suggestions
+- `agent_id` attribution on writes plus per-agent breakdowns in `memory_stats`
+- Goal-aware retrieval via optional `context`, `recency_weight`, and intensity filtering
+- LUCA-addressed custom districts via `register_district`
+- Import and storage diagnostics improvements including `storage_diagnostics`, file-based import, `dry_run`, dedupe policies, and snapshot migration controls
+- Epistemic-status consistency improvements: `practical_execution` task memories now default to `draft` when omitted, and `related_to` plus `list_memories` now accept `epistemic_statuses` filters alongside `search_memories`
+- Packetized synthesis prompt support and tool mirrors for prompt-derived context
+
+### Publication status
+
+- Latest published npm package: `0.2.0`
+- Latest published Docker tags: `0.2.0`
+- Current v0.3.0 work should be treated as branch state until an explicit release is cut
+
+---
+
 ## v0.2.0 — 2026-04-01
 
 > **Minor release — Trust & Telemetry:** WAL persistence hardening, concurrency safety, structured MCP error contract, loop telemetry, performance benchmarks, and `project_id` scoped retrieval.
@@ -37,9 +60,9 @@ Release history for the Neurodivergent Memory MCP Server. All 0.x releases are r
 
 ### Known Limitations
 
-- Telemetry is observe-only — no behavioral guardrails yet (planned for v0.3.0)
-- Custom districts not yet supported (planned for v0.3.0)
-- No agent identity / `agent_id` field yet (planned for v0.3.0)
+- Telemetry is observe-only in the published release; behavioral guardrails now exist on the active v0.3.0 development branch
+- Custom districts are not in the published release; LUCA-addressed custom districts now exist on the active v0.3.0 development branch
+- `agent_id` attribution is not in the published release; it now exists on the active v0.3.0 development branch
 
 ---
 

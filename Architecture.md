@@ -76,22 +76,36 @@ These fields remain optional but enable affect-aware filtering during retrieval.
 
 ---
 
+## Epistemic Status
+
+Memories can optionally carry `epistemic_status` to distinguish tentative planning from validated knowledge.
+
+| Status | Meaning |
+|---|---|
+| `draft` | Provisional, planning-oriented, or not yet validated |
+| `validated` | Confirmed and safe to treat as established |
+| `outdated` | Superseded but retained for historical context |
+
+Current defaulting rule: when `store_memory` or `import_memories` creates a `practical_execution` memory tagged `kind:task` and the caller omits `epistemic_status`, the server sets it to `draft`. This keeps planning notes from presenting as settled fact by default.
+
+---
+
 ## Tools (17 Operations)
 
 | Tool | Description |
 |---|---|
-| `store_memory` | Create new memory nodes with optional emotional metadata and optional `project_id` attribution |
+| `store_memory` | Create new memory nodes with optional emotional metadata, `project_id`, and explicit `epistemic_status`; new `practical_execution` task memories default to `draft` when status is omitted |
 | `retrieve_memory` | Fetch a specific memory by ID |
 | `update_memory` | Modify content, tags, district, emotional metadata, and project attribution |
 | `delete_memory` | Remove a memory and all its connections |
 | `connect_memories` | Create bidirectional edges between memory nodes |
-| `search_memories` | BM25-ranked search with optional district, tag, emotional, and `project_id` filters |
+| `search_memories` | BM25-ranked search with optional district, tag, emotional, `project_id`, and `epistemic_statuses` filters plus goal-context and recency tuning |
 | `traverse_from` | Graph traversal up to N hops from a starting memory |
-| `related_to` | Find memories by graph proximity plus BM25 semantic blend |
-| `list_memories` | Paginated listing with optional district, archetype, and `project_id` filters |
+| `related_to` | Find memories by graph proximity plus BM25 semantic blend, with optional goal context and `epistemic_statuses` filters |
+| `list_memories` | Paginated listing with optional district, archetype, `project_id`, and `epistemic_statuses` filters |
 | `memory_stats` | Aggregate statistics with per-district and per-project breakdowns, most-accessed entries, and loop telemetry |
 | `storage_diagnostics` | Reveal resolved snapshot path, WAL path, and effective persistence source |
-| `import_memories` | Bulk-import inline entries or snapshot files with dry-run, dedupe, and migration controls |
+| `import_memories` | Bulk-import inline entries or snapshot files with dry-run, dedupe, migration controls, and the same planning-task epistemic-status defaulting used by `store_memory` |
 | `distill_memory` | Translate `emotional_processing` signal into a structured logical artifact |
 | `prepare_memory_city_context` | Tool mirror of `explore_memory_city` for clients that support tools but not prompts |
 | `prepare_synthesis_context` | Tool mirror of `synthesize_memories` for prompt-limited clients |
@@ -140,7 +154,13 @@ The `related_to` tool uses a hybrid ranking approach:
 
 - **Hop proximity**: directly connected memories score higher.
 - **BM25 semantic relevance**: more distant memories are scored by content match.
+- **Goal context**: an optional short context string can boost memories that match the caller's current objective.
+- **Epistemic filtering**: callers can restrict related memories to `draft`, `validated`, `outdated`, or `unset` entries.
 - The blend creates a natural associative recall pattern.
+
+### Retrieval Filter Parity
+
+`search_memories`, `related_to`, and `list_memories` now all accept optional `epistemic_statuses` filters. This keeps non-search retrieval surfaces aligned when callers want to exclude stale or still-draft planning memories.
 
 ### Memory Statistics
 
