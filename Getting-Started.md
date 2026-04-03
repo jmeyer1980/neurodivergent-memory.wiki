@@ -158,11 +158,13 @@ The Inspector will print a URL you can open in your browser to:
 Once connected through Claude Desktop or the Inspector, try these operations to verify everything is working:
 
 ```log
-1. store_memory — Create a test memory in logical_analysis
+1. store_memory — Create a test memory in logical_analysis that says what you did and why you did it
 2. search_memories — Search for the content you just stored
 3. memory_stats — Confirm the memory count is 1
 4. retrieve_memory — Fetch the memory by ID
 ```
+
+For the first `store_memory` call, prefer canonical tags and include a reusable reason in the content itself. A good smoke-test example is a short note that records the action plus the underlying principle, rather than only a bare task log.
 
 All operations should complete in under 100ms.
 

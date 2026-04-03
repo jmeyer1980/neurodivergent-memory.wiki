@@ -50,6 +50,16 @@ All memories use structured tags in four namespaces to improve consistency, disc
 
 This schema applies to both human-authored and agent-authored entries.
 
+When authoring memories directly, do not stop at the event log. `practical_execution` entries should capture why the action was taken and, when the reasoning is reusable, connect or pair with a `logical_analysis` or `creative_synthesis` entry that preserves the durable principle.
+
+---
+
+## Memory Quality Guardrails
+
+- Do not leave execution-only memories behind. A memory that says what changed should also say why it changed or connect to a memory that does.
+- Prefer connective synthesis over isolated task logs: reusable principles belong in `logical_analysis` or `creative_synthesis`, even when the triggering work happened in `practical_execution`.
+- Use `distill_memory` when a noisy debug or emotional trail contains durable signal that should survive without the surrounding implementation detail.
+
 ---
 
 ## Emotional Metadata
@@ -79,7 +89,8 @@ These fields remain optional but enable affect-aware filtering during retrieval.
 | `related_to` | Find memories by graph proximity plus BM25 semantic blend |
 | `list_memories` | Paginated listing with optional district, archetype, and `project_id` filters |
 | `memory_stats` | Aggregate statistics with per-district and per-project breakdowns, most-accessed entries, and loop telemetry |
-| `import_memories` | Bulk-seed memories from a JSON array, including mixed records with and without `project_id` |
+| `storage_diagnostics` | Reveal resolved snapshot path, WAL path, and effective persistence source |
+| `import_memories` | Bulk-import inline entries or snapshot files with dry-run, dedupe, and migration controls |
 
 ---
 
@@ -127,6 +138,20 @@ The `related_to` tool uses a hybrid ranking approach:
 ### Memory Statistics
 
 The `memory_stats` tool exposes aggregate health data, including total counts, per-district and per-project breakdowns, most-accessed memories, orphan detection, and observe-only loop telemetry counters.
+
+### Import Diagnostics
+
+The `storage_diagnostics` tool provides the resolved snapshot path, WAL path, and the winning environment/config source for persistence resolution.
+
+The `import_memories` tool now supports:
+
+- Inline `entries` for ordinary bulk seeding.
+- Snapshot `file_path` imports for large migrations.
+- `dry_run` preflight validation with deterministic would-import / would-skip / would-fail counts.
+- `dedupe` policies: `none`, `content_hash`, and `content_plus_tags`.
+- Snapshot-only migration flags: `preserve_ids` and `merge_connections`.
+
+Safety rules are explicit: ID collisions fail with `ID_CONFLICT`; invalid connection targets fail with `INVALID_CONNECTION_TARGET`; non-dry-run imports reject the batch when failures are present.
 
 ---
 

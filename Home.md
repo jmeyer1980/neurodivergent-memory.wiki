@@ -50,9 +50,9 @@ graph TD
 | `vigilant_monitoring` | Awareness, safety concerns, protective thinking |
 | `creative_synthesis` | Novel connections, creative insights, innovative thinking |
 
-### 11 Memory Tools
+### 12 Memory Tools
 
-`store_memory` · `retrieve_memory` · `update_memory` · `delete_memory` · `connect_memories` · `search_memories` · `traverse_from` · `related_to` · `list_memories` · `memory_stats` · `import_memories`
+`store_memory` · `retrieve_memory` · `update_memory` · `delete_memory` · `connect_memories` · `search_memories` · `traverse_from` · `related_to` · `list_memories` · `memory_stats` · `storage_diagnostics` · `import_memories`
 
 ### Prompts
 
