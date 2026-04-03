@@ -1,6 +1,6 @@
 # Neurodivergent Memory MCP Server
 
-> **Status:** Research Preview (pre-1.0) · **Current Version:** 0.2.0 · **Released:** 2026-04-01
+> **Status:** Research Preview (pre-1.0) · **Latest Published Release:** 0.2.0 · **Main Branch:** active 0.3.0 development
 
 [![npm](https://img.shields.io/npm/v/neurodivergent-memory?logo=npm)](https://www.npmjs.com/package/neurodivergent-memory) [![Docker](https://img.shields.io/docker/v/twgbellok/neurodivergent-memory?logo=docker&label=docker)](https://hub.docker.com/r/twgbellok/neurodivergent-memory) [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -50,14 +50,15 @@ graph TD
 | `vigilant_monitoring` | Awareness, safety concerns, protective thinking |
 | `creative_synthesis` | Novel connections, creative insights, innovative thinking |
 
-### 12 Memory Tools
+### 17 Memory Tools
 
-`store_memory` · `retrieve_memory` · `update_memory` · `delete_memory` · `connect_memories` · `search_memories` · `traverse_from` · `related_to` · `list_memories` · `memory_stats` · `storage_diagnostics` · `import_memories`
+`store_memory` · `retrieve_memory` · `update_memory` · `delete_memory` · `connect_memories` · `search_memories` · `traverse_from` · `related_to` · `list_memories` · `memory_stats` · `storage_diagnostics` · `import_memories` · `distill_memory` · `prepare_memory_city_context` · `prepare_synthesis_context` · `prepare_packetized_synthesis_context` · `register_district`
 
 ### Prompts
 
 - **`explore_memory_city`** — Guided exploration of districts and memory organization
 - **`synthesize_memories`** — Create new insights by connecting existing memories
+- **`synthesize_memory_packets`** — Packetized synthesis prompt for attachment-constrained clients
 
 ### Semantic Search
 
@@ -74,8 +75,10 @@ npm install neurodivergent-memory
 ### Docker Hub
 
 ```powershell
-docker run --rm -i twgbellok/neurodivergent-memory:latest
+docker run --rm -i twgbellok/neurodivergent-memory:0.2.0
 ```
+
+Use explicit image tags in documentation and client configs. The published release images intentionally do not maintain a floating `latest` tag.
 
 ### GitHub Container Registry
 

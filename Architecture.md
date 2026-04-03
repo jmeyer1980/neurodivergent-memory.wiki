@@ -2,7 +2,7 @@
 
 > Back to [[Home]]
 
-This page describes the current technical design of the Neurodivergent Memory MCP Server as of v0.2.0: the district model, archetypes, canonical tags, prompts, retrieval model, persistence, and the trust-and-telemetry foundation added in the latest release.
+This page describes the current technical design of the Neurodivergent Memory MCP Server in the repository today: the district model, archetypes, canonical tags, prompts, retrieval model, persistence, and the trust-and-telemetry foundation introduced in v0.2.0 and extended by the current 0.3.0 development branch.
 
 ---
 
@@ -39,7 +39,7 @@ Each memory is automatically assigned a narrative archetype based on its distric
 
 ## Canonical Tag Schema
 
-All memories use structured tags in four namespaces to improve consistency, discoverability, and retrieval quality.
+All memories use structured tags in five namespaces to improve consistency, discoverability, and retrieval quality.
 
 | Namespace | Purpose | Examples |
 |---|---|---|
@@ -47,6 +47,7 @@ All memories use structured tags in four namespaces to improve consistency, disc
 | `scope:X` | Breadth or boundary | `scope:concept`, `scope:project`, `scope:session`, `scope:global` |
 | `kind:X` | Type of cognitive entry | `kind:insight`, `kind:pattern`, `kind:decision`, `kind:task`, `kind:reference` |
 | `layer:X` | Abstraction level | `layer:architecture`, `layer:implementation`, `layer:debugging`, `layer:research` |
+| `persistence:X` | Sync-tier eligibility | `persistence:durable`, `persistence:ephemeral` |
 
 This schema applies to both human-authored and agent-authored entries.
 
@@ -75,7 +76,7 @@ These fields remain optional but enable affect-aware filtering during retrieval.
 
 ---
 
-## Tools (11 Operations)
+## Tools (17 Operations)
 
 | Tool | Description |
 |---|---|
@@ -91,6 +92,11 @@ These fields remain optional but enable affect-aware filtering during retrieval.
 | `memory_stats` | Aggregate statistics with per-district and per-project breakdowns, most-accessed entries, and loop telemetry |
 | `storage_diagnostics` | Reveal resolved snapshot path, WAL path, and effective persistence source |
 | `import_memories` | Bulk-import inline entries or snapshot files with dry-run, dedupe, and migration controls |
+| `distill_memory` | Translate `emotional_processing` signal into a structured logical artifact |
+| `prepare_memory_city_context` | Tool mirror of `explore_memory_city` for clients that support tools but not prompts |
+| `prepare_synthesis_context` | Tool mirror of `synthesize_memories` for prompt-limited clients |
+| `prepare_packetized_synthesis_context` | Tool mirror of `synthesize_memory_packets` for attachment-constrained clients |
+| `register_district` | Register a custom district with LUCA ancestry validation and inherited archetype |
 
 ---
 
@@ -110,6 +116,7 @@ Memories are accessible as MCP resources via `memory://` URIs.
 |---|---|
 | `explore_memory_city` | Guided exploration of districts and memory organization |
 | `synthesize_memories` | Create new insights by connecting existing memories |
+| `synthesize_memory_packets` | Packetized synthesis prompt for attachment-constrained clients |
 
 ---
 

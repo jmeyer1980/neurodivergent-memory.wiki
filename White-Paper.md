@@ -53,12 +53,13 @@ The district model provides intentional context boundaries while still allowing 
 
 ### Canonical Tag Schema
 
-Memories use structured tags in four namespaces:
+Memories use structured tags in five namespaces:
 
 - `topic:X`
 - `scope:X`
 - `kind:X`
 - `layer:X`
+- `persistence:X`
 
 This schema improves consistency, discoverability, and retrieval quality across human and agent-authored entries.
 
