@@ -8,7 +8,7 @@ This page tracks the milestones from the current research preview toward the 1.0
 
 ---
 
-## Current Position: v0.2.0 Published, v0.3.0 in Release Readiness
+## Current Position: v0.3.0 Published, v0.4.0 Planning Active
 
 The project is in active pre-1.0 development. All 0.x releases should be interpreted as:
 
@@ -17,9 +17,9 @@ The project is in active pre-1.0 development. All 0.x releases should be interpr
 
 This position is intentional and consistent with semantic versioning conventions for 0.x software.
 
-## Release-Readiness Snapshot (2026-04-03)
+## Post-Release Snapshot (2026-04-04)
 
-The v0.3.0 feature set is effectively implemented on the development branch. Release readiness now centers on final documentation alignment, audit cleanup, and release execution rather than unresolved core feature delivery.
+The v0.3.0 feature set has been aligned across repository docs and wiki materials. The next planning focus shifts to multi-agent orchestration, cross-process coordination, and production-hardening gaps on the path to 1.0.0.
 
 | Track | Status | Notes |
 |---|---|---|
@@ -35,6 +35,7 @@ The v0.3.0 feature set is effectively implemented on the development branch. Rel
 
 | Version | Date | Summary |
 |---|---|---|
+| v0.3.0 | 2026-04-04 | Distillation, active loop guardrails, agent attribution, contextual retrieval, custom districts, diagnostics UX, packaged agent kit |
 | v0.2.0 | 2026-04-01 | WAL persistence, concurrency safety, MCP error contract, loop telemetry, benchmarks, `project_id` scoping |
 | v0.1.8 | 2026-03-28 | Docker Hub README auto-refresh via CI; Node 24 upgrade |
 | v0.1.7 | 2026-03-28 | Fixed GIF/link rendering on Docker Hub and GHCR using absolute URLs |
@@ -94,7 +95,7 @@ For full details see [[Release-Notes]].
 
 ---
 
-### ✅ v0.3.0 — Distillation & Contextual Intelligence *(Implemented on development branch; pending published release)*
+### ✅ v0.3.0 — Distillation & Contextual Intelligence *(Released 2026-04-04)*
 
 > Theme: Make the server aware of who is asking, why they are asking, and how to translate signal without losing it.
 

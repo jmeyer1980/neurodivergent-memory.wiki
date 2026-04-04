@@ -2,7 +2,7 @@
 
 > Back to [[Home]]
 
-**Date:** 2026-04-01 | **Version:** 0.2.0 | **Status:** Research Preview (pre-1.0)
+**Date:** 2026-04-04 | **Version:** 0.3.0 | **Status:** Research Preview (pre-1.0)
 
 **Author:** Jerimiah Meyer (Jerry)
 
@@ -18,7 +18,7 @@ This project is my brain-child. The goal is straightforward: build a memory syst
 
 Neurodivergent Memory MCP Server is a research-preview memory platform for agent workflows. It combines district-based memory organization, graph relationships, canonical metadata tags, and ranked retrieval.
 
-Release 0.2.0 is the current trust-and-telemetry milestone, following the earlier multi-channel publishing work across npm, GitHub release artifacts, Docker Hub, and GHCR. This document records design intent, measured release outcomes, operational lessons, and the production-readiness gap to 1.0.0.
+Release 0.3.0 is the current contextual-intelligence milestone, building on the trust-and-telemetry foundation introduced in 0.2.0. This document records design intent, measured release outcomes, operational lessons, and the production-readiness gap to 1.0.0.
 
 ---
 
@@ -73,7 +73,7 @@ The system provides:
 
 ---
 
-## Release 0.2.0 Outcomes
+## Release 0.3.0 Outcomes
 
 For detailed release notes, see [[Release-Notes]].
 
@@ -97,7 +97,17 @@ Release automation includes:
 
 ### Trust & Telemetry Milestone Additions
 
-Release 0.2.0 added core operator trust features:
+Release 0.3.0 added higher-level cognitive and operator workflow features:
+
+- structured emotional-to-logical distillation via `distill_memory`,
+- active loop guardrails with no-net-new-info and distillation suggestions,
+- `agent_id` attribution and per-agent visibility in `memory_stats`,
+- goal-aware and recency-aware retrieval controls,
+- LUCA-addressed custom districts,
+- richer import/storage diagnostics and snapshot migration controls,
+- and packaged agent-kit templates with an explicit installer workflow.
+
+Release 0.2.0 remains the underlying trust-and-telemetry foundation that made these features safe to add:
 
 - write-ahead journal persistence with startup replay and compaction,
 - async write serialization with bounded queue backpressure,
@@ -161,7 +171,7 @@ Planned capabilities:
 
 ## Readiness Position
 
-Release 0.2.0 should be interpreted as:
+Release 0.3.0 should be interpreted as:
 
 - ready for research and controlled pilot use,
 - not yet ready for production-scale, multi-tenant deployment.
@@ -177,7 +187,7 @@ See [[Roadmap]] for the full milestone breakdown.
 | Milestone | Focus |
 |---|---|
 | 0.2.x | Structured logs, error taxonomy, write serialization, crash recovery, loop telemetry |
-| 0.3.x–0.4.x | Lifecycle hooks, orchestration-aware retrieval, multi-agent reference implementations |
+| 0.3.x–0.4.x | Distillation, contextual retrieval, orchestration-aware retrieval, multi-agent reference implementations |
 | 1.0.0 | Durability guarantees, stable API contract, validated operational runbooks |
 
 ---

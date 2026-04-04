@@ -1,6 +1,6 @@
 # Neurodivergent Memory MCP Server
 
-> **Status:** Research Preview (pre-1.0) · **Latest Published Release:** 0.2.0 · **Current Development Focus:** v0.3.0 release readiness
+> **Status:** Research Preview (pre-1.0) · **Latest Release:** 0.3.0 · **Current Development Focus:** v0.4.0 planning and post-release hardening
 
 [![npm](https://img.shields.io/npm/v/neurodivergent-memory?logo=npm)](https://www.npmjs.com/package/neurodivergent-memory) [![Docker](https://img.shields.io/docker/v/twgbellok/neurodivergent-memory?logo=docker&label=docker)](https://hub.docker.com/r/twgbellok/neurodivergent-memory) [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -12,10 +12,10 @@ A TypeScript-based MCP server implementing a memory system inspired by neurodive
 |---|---|
 | [[Architecture]] | District model, tag schema, archetypes, tools, retrieval, and graph operations |
 | [[Getting-Started]] | Installation, Claude Desktop config, Docker, and MCP Inspector |
-| [[Release-Notes]] | Published release history plus current unreleased v0.3.0 development snapshot |
+| [[Release-Notes]] | Published release history including the 0.3.0 contextual-intelligence release |
 | [[Roadmap]] | Milestones from 0.3.x through 1.0.0 |
 | [[Experiment-Report]] | Historical baseline experiment plus current validation context |
-| [[White-Paper]] | Current research-preview white paper for v0.2.0 |
+| [[White-Paper]] | Current research-preview white paper for v0.3.0 |
 
 ## Model Flow
 
@@ -75,7 +75,7 @@ npm install neurodivergent-memory
 ### Docker Hub
 
 ```powershell
-docker run --rm -i twgbellok/neurodivergent-memory:0.2.0
+docker run --rm -i twgbellok/neurodivergent-memory:0.3.0
 ```
 
 Use explicit image tags in documentation and client configs. The published release images intentionally do not maintain a floating `latest` tag.
@@ -83,14 +83,14 @@ Use explicit image tags in documentation and client configs. The published relea
 ### GitHub Container Registry
 
 ```powershell
-docker pull ghcr.io/jmeyer1980/neurodivergent-memory:0.2.0
+docker pull ghcr.io/jmeyer1980/neurodivergent-memory:0.3.0
 ```
 
 For full setup instructions including Claude Desktop configuration, see [[Getting-Started]].
 
 ## Readiness Position
 
-Release 0.2.0 is:
+Release 0.3.0 is:
 
 - **Ready for** research use, controlled pilots, and single-agent memory workflows.
 - **Not yet ready for** production-scale, multi-tenant, or high-criticality deployments.

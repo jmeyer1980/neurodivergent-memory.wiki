@@ -81,14 +81,14 @@ npm run watch
 ### Option 2: Docker Hub
 
 ```bash
-docker run --rm -i -e NEURODIVERGENT_MEMORY_DIR=/data -v ndm-data:/data twgbellok/neurodivergent-memory:0.2.0
+docker run --rm -i -e NEURODIVERGENT_MEMORY_DIR=/data -v ndm-data:/data twgbellok/neurodivergent-memory:0.3.0
 ```
 
 ### Option 3: GitHub Container Registry
 
 ```bash
-docker pull ghcr.io/jmeyer1980/neurodivergent-memory:0.2.0
-docker run --rm -i -e NEURODIVERGENT_MEMORY_DIR=/data -v ndm-data:/data ghcr.io/jmeyer1980/neurodivergent-memory:0.2.0
+docker pull ghcr.io/jmeyer1980/neurodivergent-memory:0.3.0
+docker run --rm -i -e NEURODIVERGENT_MEMORY_DIR=/data -v ndm-data:/data ghcr.io/jmeyer1980/neurodivergent-memory:0.3.0
 ```
 
 ---
@@ -120,7 +120,7 @@ Add the server to your Claude Desktop config file:
   "mcpServers": {
     "neurodivergent-memory": {
       "command": "npx",
-      "args": ["-y", "neurodivergent-memory@0.2.0"],
+      "args": ["-y", "neurodivergent-memory@0.3.0"],
       "env": {
         "NEURODIVERGENT_MEMORY_FILE": "C:\\Users\\YOUR_USER\\.neurodivergent-memory\\memories.json"
       }
@@ -144,7 +144,7 @@ Add the server to your Claude Desktop config file:
         "NEURODIVERGENT_MEMORY_DIR=/data",
         "-v",
         "C:\\Users\\YOUR_USER\\.neurodivergent-memory:/data",
-        "twgbellok/neurodivergent-memory:0.2.0"
+        "twgbellok/neurodivergent-memory:0.3.0"
       ]
     }
   }

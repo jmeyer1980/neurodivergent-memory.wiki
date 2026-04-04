@@ -6,11 +6,11 @@ Release history for the Neurodivergent Memory MCP Server. All 0.x releases are r
 
 ---
 
-## Unreleased — current v0.3.0 development snapshot
+## v0.3.0 — 2026-04-04
 
-> **Release-readiness snapshot as of 2026-04-03:** the development branch has the planned v0.3.0 features merged, but they are not yet published as a tagged npm or container release.
+> **Minor release — Distillation & Contextual Intelligence:** emotional-to-logical distillation, active loop guardrails, agent attribution, contextual retrieval tuning, LUCA-addressed custom districts, storage/import diagnostics UX, and packaged agent-kit installation.
 
-### Delivered on the active branch
+### Added
 
 - `distill_memory` for structured emotional-to-logical translation
 - Behavioral loop guardrails on top of telemetry, including no-net-new-info warnings and distillation suggestions
@@ -20,12 +20,16 @@ Release history for the Neurodivergent Memory MCP Server. All 0.x releases are r
 - Import and storage diagnostics improvements including `storage_diagnostics`, file-based import, `dry_run`, dedupe policies, and snapshot migration controls
 - Epistemic-status consistency improvements: `practical_execution` task memories now default to `draft` when omitted, and `related_to` plus `list_memories` now accept `epistemic_statuses` filters alongside `search_memories`
 - Packetized synthesis prompt support and tool mirrors for prompt-derived context
+- Packaged agent-kit installer via `init-agent-kit` / `setup-agent-kit`, with templates shipped in the npm tarball for downstream repository setup
 
-### Publication status
+### Changed
 
-- Latest published npm package: `0.2.0`
-- Latest published Docker tags: `0.2.0`
-- Current v0.3.0 work should be treated as branch state until an explicit release is cut
+- Quick-start and installation docs now prefer an `npx`-first CLI flow for `init-agent-kit`
+- Store-time repeat detection now uses tokenizer-consistent overlap scoring instead of winner-normalized BM25, which prevents unrelated boilerplate overlap from surfacing as a `1.000` repeat hit
+
+### Notes
+
+- The 0.2.0 Docker `/root` migration note remains relevant for operators upgrading older container mounts
 
 ---
 

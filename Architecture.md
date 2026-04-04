@@ -2,7 +2,7 @@
 
 > Back to [[Home]]
 
-This page describes the current technical design of the Neurodivergent Memory MCP Server in the repository today: the district model, archetypes, canonical tags, prompts, retrieval model, persistence, and the trust-and-telemetry foundation introduced in v0.2.0 and extended by the current 0.3.0 development branch.
+This page describes the current technical design of the Neurodivergent Memory MCP Server in the repository today: the district model, archetypes, canonical tags, prompts, retrieval model, persistence, and the trust-and-telemetry foundation introduced in v0.2.0 and extended by the 0.3.0 release.
 
 ---
 
@@ -164,7 +164,7 @@ The `related_to` tool uses a hybrid ranking approach:
 
 ### Memory Statistics
 
-The `memory_stats` tool exposes aggregate health data, including total counts, per-district and per-project breakdowns, most-accessed memories, orphan detection, and observe-only loop telemetry counters.
+The `memory_stats` tool exposes aggregate health data, including total counts, per-district and per-project breakdowns, most-accessed memories, orphan detection, and active loop telemetry counters.
 
 ### Import Diagnostics
 
@@ -205,12 +205,12 @@ Current known limit: write serialization is process-local. Shared storage across
 
 ---
 
-## Trust & Telemetry Additions in v0.2.0
+## Trust & Telemetry Foundation in v0.2.0, Extended in v0.3.0
 
 - Structured Pino logging on the write path.
 - Stable NM_E error taxonomy for operator-facing failures.
 - Async write mutex plus bounded queue backpressure.
-- Observe-only loop telemetry for repetition, similarity, and ping-pong patterns.
+- Loop telemetry for repetition, similarity, and ping-pong patterns, extended in v0.3.0 with no-net-new-info warnings and distillation suggestions.
 - Published benchmark baseline for 1k, 5k, and 10k memory datasets.
 
 ---
