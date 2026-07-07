@@ -4,6 +4,8 @@
 
 This page covers all installation paths, configuration for Claude Desktop, Docker usage, and debugging with the MCP Inspector.
 
+> **MCP-first guidance:** The `neurodivergent-memory` server is the canonical runtime. Use the npm package or Docker image directly for predictable installation, and treat editor/marketplace integrations as optional helpers that simplify configuration rather than replacing the server itself.
+
 ---
 
 ## Prerequisites
